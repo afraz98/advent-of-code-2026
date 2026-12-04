@@ -25,13 +25,21 @@ def solve_part_two():
     cur_position = 0
     total_distance_traveled = 0
 
-    while instructions != "":
+    while instructions != "": # Iterate until no more instructions
+        # Prioritize further positions over closer positions
+        # 6, 5, 4, 3, 2 ...
         for position in reversed(range(1, len(path)+1)):
             idx = (cur_position + position) % len(path)
             if path[idx] in instructions:
+                # Strings are immutable so create a new string from two substrings
                 instructions = instructions[:instructions.index(path[idx])] + instructions[instructions.index(path[idx]) + 1:]
+
                 total_distance_traveled += position
+
+                # Update current position
                 cur_position = (cur_position + position) % len(path)
+
+                # Most compatible instruction found, move to next instruction
                 break
     return total_distance_traveled
 
